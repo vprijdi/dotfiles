@@ -40,6 +40,7 @@ vim.opt.backspace = {"start", "eol", "indent"}     -- Basically normal backspace
 vim.opt.errorbells = false
 vim.opt.clipboard:append("unnamedplus")
 vim.opt.iskeyword:append("-")                      -- Treat dash as part of word vim.opt.inccommand = "split"
+vim.opt.iskeyword:remove("_")                      -- Underscore is not treated as as part of word vim.opt.inccommand = "split"
 vim.opt.mouse = "a"
 -- vim.opt.foldenable = false
 
