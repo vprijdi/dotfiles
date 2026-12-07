@@ -5,6 +5,7 @@ local ensure_installed = {
     "bash",
     "cpp",
     "c",
+    "rust",
 }
 
 treesitter.install(ensure_installed)

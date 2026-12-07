@@ -6,10 +6,9 @@ require("pack")
 require("mini")
 require("treesitter")
 require("lsp")
-require("gitstuff")
+require("git")
 
--- colorscheme stuff
-vim.cmd("colorscheme base2tone_suburb_dark")
+vim.cmd("colorscheme monoglow-z")
 
 for _, group in ipairs({
     "Normal",
@@ -21,5 +20,5 @@ for _, group in ipairs({
     "StatusLine",
     "Pmenu",
 }) do
-    vim.api.nvim_set_hl(0, group, { bg = "none", fg = "#afb8f1" })
+    vim.api.nvim_set_hl(0, group, { bg = "none" })
 end
