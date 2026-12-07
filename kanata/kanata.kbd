@@ -1,0 +1,71 @@
+(defcfg
+  #|
+  This configuration will process all keys pressed inside of kanata, even if
+  they are not mapped in defsrc. This is so that certain actions can activate
+  at the right time for certain input sequences. By default, unmapped keys are
+  not processed through kanata due to a Windows issue related to AltGr. If you
+  use AltGr in your keyboard, you will likely want to follow the simple.kbd
+  file while unmapping lctl and ralt from defsrc.
+  |#
+  process-unmapped-keys yes
+  linux-dev-names-include (
+      "AT Translated Set 2 keyboard"
+  )
+)
+
+(defsrc
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+  caps a    s    d    f    g    h    j    k    l    ;    '    ret
+  lsft z    x    c    v    b    n    m    ,    .    /   rsft
+  lctl lmet lalt           spc            lsgt ralt f23
+)
+
+(deflayer gallium
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  tab  b    l    d    c    v    j    f    o    u    ,    [    ]    \
+  lctl n    r    t    s    g    y    h    a    e    i    /    ret
+  lsft x    q    m    w    z    k    p    '    ;    .    rsft
+  caps lmet lalt            @nav_spc           @sym ralt @qwt 
+)
+
+(deflayer qwerty
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+  caps a    s    d    f    g    h    j    k    l    ;    '    ret
+  lsft z    x    c    v    b    n    m    ,    .    /    rsft
+  lctl lmet lalt            @nav_spc           @sym ralt @gall 
+)
+
+(deflayer symbols 
+  ;; actual symbols
+  ;; XX   1    2    3    4    5    6    7    8    9    0    XX    XX    bspc
+  ;; ~    `    <    >    -    |    XX   XX   {    }    \    XX    XX    XX
+  ;; ^    !    "    _    =    *    XX   #    (    )    /    .    ret
+  ;; 0    ,    +    [    ]    &    @    :    '    ;    %    rsft
+  ;; XX  XX  XX           spc            XX XX XX
+
+  XX   1    2    3     4    5    6    7    8    9    0    XX    XX    bspc
+  S-`  grv  S-,  S-.   min  S-\  XX   XX   S-[  S-]  bksl XX    XX    XX
+  S-6  S-1  S-'  S-min eql  S-8  XX   S-3  S-9  S-0  /    .     @endvim
+  0    ,    S-eql [    ]    S-7  S-2  S-;  apo  ;    S-5  S-4
+  XX  XX  XX           spc            XX XX XX
+)
+
+(deflayer navigation
+  XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
+  XX   XX   XX   XX   XX   XX   XX   home end  XX   XX   XX   XX   XX
+  XX   XX   XX   XX   XX   XX   left down up   rght XX   XX   XX
+  XX   1    2    3    4    5    8    7    8    9    0    XX
+  XX  XX  XX           XX            XX XX XX
+)
+
+(defalias
+  gall (layer-switch gallium)
+  qwt (layer-switch qwerty)
+  nav (layer-while-held navigation)
+  nav_spc (tap-hold 200 200 spc @nav)
+  sym (layer-while-held symbols)
+
+  endvim (macro g S--)
+)
